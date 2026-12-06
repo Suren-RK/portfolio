@@ -1,4 +1,4 @@
-import React,{useEffect,useRef} from "react";
+import React,{useEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Mail,ExternalLink,ArrowUpRight,Code2,Download,GitBranch} from "lucide-react";
 import {motion,useMotionValue,useSpring} from "framer-motion";
@@ -10,6 +10,7 @@ import "./experience-polish.css";
 import "./hero-polish.css";
 import "./mobile-polish.css";
 import "./tech-text.css";
+import "./letter-portal.css";
 
 const projects=[
 {name:"SkillQuest",desc:"A learning-focused web project built while exploring modern frontend development.",tags:["React","JavaScript"],repo:"https://github.com/Suren-RK/Skilllquest"},
@@ -19,6 +20,8 @@ const projects=[
 const skills=["Python","Java","C / C++","JavaScript","React JS","HTML / CSS","MySQL","Git / GitHub"];
 
 function App(){
+const [portalOpen,setPortalOpen]=useState(true);
+const [portalZoom,setPortalZoom]=useState(false);
 const heroRef=useRef(null);
 const mouseX=useMotionValue(0),mouseY=useMotionValue(0);
 const smoothX=useSpring(mouseX,{stiffness:90,damping:20}),smoothY=useSpring(mouseY,{stiffness:90,damping:20});

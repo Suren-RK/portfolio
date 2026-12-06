@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Mail,ExternalLink,ArrowUpRight,Code2,Download,GitBranch} from "lucide-react";
 import {motion,useMotionValue,useSpring} from "framer-motion";
-import TechText from "./TechText";
+import TechText from "./TechText.jsx";
 import "./style.css";
 import "./project-motion.css";
 import "./experience-motion.css";
@@ -36,6 +36,11 @@ useEffect(()=>{
 },[mouseX,mouseY]);
 const floatTransition={duration:3.2,repeat:Infinity,ease:"easeInOut"};
 return <div id="top" className="site">
+{portalOpen&&<motion.div className="letter-portal" initial={{opacity:1}} animate={{opacity:portalZoom?0:1}} transition={{duration:.75,delay:portalZoom?.35:0}}>
+<div className="portal-topline"><span>SUREN R. / DIGITAL PORTFOLIO</span><span>SYS.INIT_001</span></div>
+<div className="portal-center"><p>WELCOME TO MY WORLD</p><h1 aria-label="SUREN">{["S","U","R","E","N"].map((letter,i)=><motion.button key={i} className={letter==="E"?"portal-letter portal-key":"portal-letter"} onClick={()=>{if(letter==="E"&&!portalZoom)setPortalZoom(true)}} animate={portalZoom&&letter==="E"?{scale:65,opacity:0}:{scale:1,opacity:1}} transition={{duration:1.15,ease:[.7,0,.2,1]}} onAnimationComplete={()=>{if(portalZoom&&letter==="E")setPortalOpen(false)}} whileHover={letter==="E"?{scale:1.08,color:"#00d9ff"}:{y:-8}}>{letter}</motion.button>)}</h1><div className="portal-instruction"><span className="portal-crosshair">+</span> CLICK THE <b>E</b> TO ENTER <span className="portal-crosshair">+</span></div></div>
+<div className="portal-bottomline"><span>AI × DATA × WEB</span><span>SCROLL LESS. EXPLORE MORE.</span><span>EST. 2026</span></div><div className="portal-orbit orbit-one"/><div className="portal-orbit orbit-two"/></motion.div>}
+
 <nav className="topbar" aria-label="Main navigation"><motion.a className="brand" href="#top" aria-label="Back to top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}}>SUREN.exe <span>_</span></motion.a><div className="navlinks">{["about","skills","projects","experience","leetcode","contact"].map(id=><a key={id} href={"#"+id} onClick={e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}}>{"/"+id.toUpperCase()}</a>)}</div><motion.a className="hire" href="mailto:surenravi2701@gmail.com?subject=Portfolio%20Contact" animate={{y:[0,-7,0]}} transition={floatTransition}>HIRE ME <ArrowUpRight size={17}/></motion.a></nav>
 <main>
 <section className="hero" ref={heroRef}><div className="grid-bg"/><motion.div className="grid-bg" aria-hidden="true" animate={{opacity:[.12,.22,.12]}} transition={{duration:4,repeat:Infinity,ease:"easeInOut"}}/><motion.div className="scanner-cursor" aria-hidden="true"><i className="scan-corner tl"/><i className="scan-corner tr"/><i className="scan-corner bl"/><i className="scan-corner br"/><span className="scan-core"/></motion.div>

@@ -27,8 +27,8 @@ const mouseX=useMotionValue(0),mouseY=useMotionValue(0);
 const smoothX=useSpring(mouseX,{stiffness:90,damping:20}),smoothY=useSpring(mouseY,{stiffness:90,damping:20});
 const resumeHref="/Suren-R-Resume.pdf";
 useEffect(()=>{
-  const scanner=document.querySelector(".scanner-cursor");let x=0,y=0,sx=0,sy=0,frame;
-  const move=e=>{x=e.clientX;y=e.clientY;if(heroRef.current){const r=heroRef.current.getBoundingClientRect();mouseX.set(((e.clientX-r.left)/r.width-.5)*2);mouseY.set(((e.clientY-r.top)/r.height-.5)*2)}};
+  const scanner=document.querySelector(".scanner-cursor");const portalCursor=document.querySelector(".portal-cursor");let x=0,y=0,sx=0,sy=0,frame;
+  const move=e=>{x=e.clientX;y=e.clientY;if(portalCursor){portalCursor.style.left=e.clientX+"px";portalCursor.style.top=e.clientY+"px"}if(heroRef.current){const r=heroRef.current.getBoundingClientRect();mouseX.set(((e.clientX-r.left)/r.width-.5)*2);mouseY.set(((e.clientY-r.top)/r.height-.5)*2)}};
   const animate=()=>{sx+=(x-sx)*.18;sy+=(y-sy)*.18;if(scanner){scanner.style.left=sx+"px";scanner.style.top=sy+"px"}frame=requestAnimationFrame(animate)};
   const enter=()=>scanner?.classList.add("scanner-hover"),leave=()=>scanner?.classList.remove("scanner-hover");
   document.addEventListener("mousemove",move);const interactiveElements=[...document.querySelectorAll("a,button")];interactiveElements.forEach(el=>{el.addEventListener("mouseenter",enter);el.addEventListener("mouseleave",leave)});frame=requestAnimationFrame(animate);
@@ -37,9 +37,9 @@ useEffect(()=>{
 const floatTransition={duration:3.2,repeat:Infinity,ease:"easeInOut"};
 return <div id="top" className="site">
 {portalOpen&&<motion.div className="letter-portal" initial={{opacity:1}} animate={{opacity:portalZoom?0:1}} transition={{duration:.75,delay:portalZoom?.35:0}}>
-<div className="portal-topline"><span>SUREN R. / DIGITAL PORTFOLIO</span><span>SYS.INIT_001</span></div>
+<div className="portal-cursor" aria-hidden="true"><span className="portal-cursor-ring"/><span className="portal-cursor-dot"/><span className="portal-cursor-label">MOVE</span></div><div className="portal-topline"><span>SUREN R. / DIGITAL PORTFOLIO</span><span>SYS.INIT_001</span></div>
 <div className="portal-center"><p>WELCOME TO MY WORLD</p><h1 aria-label="SUREN">{["S","U","R","E","N"].map((letter,i)=><motion.button key={i} className={letter==="E"?"portal-letter portal-key":"portal-letter"} onClick={()=>{if(letter==="E"&&!portalZoom)setPortalZoom(true)}} animate={portalZoom&&letter==="E"?{scale:65,opacity:0}:{scale:1,opacity:1}} transition={{duration:1.15,ease:[.7,0,.2,1]}} onAnimationComplete={()=>{if(portalZoom&&letter==="E")setPortalOpen(false)}} whileHover={letter==="E"?{scale:1.08,color:"#00d9ff"}:{y:-8}}>{letter}</motion.button>)}</h1><div className="portal-instruction"><span className="portal-crosshair">+</span> CLICK THE <b>E</b> TO ENTER <span className="portal-crosshair">+</span></div></div>
-<div className="portal-bottomline"><span>AI × DATA × WEB</span><span>SCROLL LESS. EXPLORE MORE.</span><span>EST. 2026</span></div><div className="portal-orbit orbit-one"/><div className="portal-orbit orbit-two"/></motion.div>}
+<div className="portal-bottomline"><span>AI × DATA × WEB</span><span>SCROLL LESS. EXPLORE MORE.</span><span>EST. 2026</span></div><div className="portal-orbit orbit-one"/><div className="portal-orbit orbit-two"/>{portalZoom&&<motion.div className="portal-warp" initial={{clipPath:"circle(0% at 50% 48%)",opacity:1}} animate={{clipPath:"circle(150% at 50% 48%)",opacity:1}} transition={{duration:1.35,ease:[.7,0,.2,1]}}/>}</motion.div>}
 
 <nav className="topbar" aria-label="Main navigation"><motion.a className="brand" href="#top" aria-label="Back to top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}}>SUREN.exe <span>_</span></motion.a><div className="navlinks">{["about","skills","projects","experience","leetcode","contact"].map(id=><a key={id} href={"#"+id} onClick={e=>{e.preventDefault();document.getElementById(id)?.scrollIntoView({behavior:"smooth"})}}>{"/"+id.toUpperCase()}</a>)}</div><motion.a className="hire" href="mailto:surenravi2701@gmail.com?subject=Portfolio%20Contact" animate={{y:[0,-7,0]}} transition={floatTransition}>HIRE ME <ArrowUpRight size={17}/></motion.a></nav>
 <main>
